@@ -652,6 +652,9 @@ function App() {
                 throw new Error(error.detail || t('cropHistorySaveFailed', lang));
             }
             await fetchCropHistory(accessToken);
+            if (registeredUser) {
+                await fetchFarmerHistory(registeredUser.name, registeredUser.phone);
+            }
             setShowCropHistoryForm(false);
             setEditingCropHistoryId(null);
             setCropHistoryDrafts([]);
@@ -676,6 +679,9 @@ function App() {
                 throw new Error(error.detail || t('cropHistoryDeleteFailed', lang));
             }
             await fetchCropHistory(accessToken);
+            if (registeredUser) {
+                await fetchFarmerHistory(registeredUser.name, registeredUser.phone);
+            }
         } catch (error) {
             console.error('Crop history delete failed', error);
             setCropHistoryError(error instanceof Error ? error.message : t('cropHistoryDeleteFailed', lang));
@@ -1206,7 +1212,7 @@ function App() {
                                         <label>{t('district', lang)}</label>
                                         <select value={district} onChange={(e) => setDistrict(e.target.value)} required disabled={!stateLoc}>
                                             <option value="">{t('selectDistrict', lang)}</option>
-                                            {getDistrictsForState(stateLoc).map(d => <option key={d} value={d}>{dn(d)}</option>)}
+                                            {getDistrictsForState(stateLoc).filter(d => d === 'Dakshina Kannada').map(d => <option key={d} value={d}>{dn(d)}</option>)}
                                         </select>
                                     </div>
                                 </div>
@@ -1266,28 +1272,23 @@ function App() {
                                         <input type="number" step="0.1" placeholder={lang === 'kn' ? 'ಉದಾ: 5.5' : 'e.g. 5.5'} value={landAcres} onChange={(e) => setLandAcres(e.target.value)} required />
                                     </div>
                                     <div className="form-group">
-                                        <label>{t('landGuntas', lang)}</label>
-                                        <input type="number" step="1" placeholder={lang === 'kn' ? 'ಉದಾ: 100' : 'e.g. 100'} value={landGuntas} onChange={(e) => setLandGuntas(e.target.value)} required />
+                                        <label htmlFor="registration-crop">{t('currentCrop', lang)}</label>
+                                        <input
+                                            id="registration-crop"
+                                            type="text"
+                                            list="registration-crop-options"
+                                            value={registrationCrop}
+                                            onChange={(e) => setRegistrationCrop(e.target.value)}
+                                            placeholder={lang === 'kn' ? 'ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ನಮೂದಿಸಿ' : 'Select or type a crop'}
+                                            autoComplete="off"
+                                            required
+                                        />
+                                        <datalist id="registration-crop-options">
+                                            {availableCrops.map(crop => (
+                                                <option key={crop} value={crop} label={getCropName(crop, lang)} />
+                                            ))}
+                                        </datalist>
                                     </div>
-                                </div>
-
-                                <div className="form-group">
-                                    <label htmlFor="registration-crop">{t('currentCrop', lang)}</label>
-                                    <input
-                                        id="registration-crop"
-                                        type="text"
-                                        list="registration-crop-options"
-                                        value={registrationCrop}
-                                        onChange={(e) => setRegistrationCrop(e.target.value)}
-                                        placeholder={lang === 'kn' ? 'ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ನಮೂದಿಸಿ' : 'Select or type a crop'}
-                                        autoComplete="off"
-                                        required
-                                    />
-                                    <datalist id="registration-crop-options">
-                                        {availableCrops.map(crop => (
-                                            <option key={crop} value={crop} label={getCropName(crop, lang)} />
-                                        ))}
-                                    </datalist>
                                 </div>
 
                                 <button type="submit" className="submit-btn" disabled={loadingRegister}>
@@ -2751,14 +2752,6 @@ function App() {
                                     })}
                                 </div>
                             </div>
-                        </div>
-
-                        <div className="performance-summary">
-                            <p>🌟 <strong>{t('performanceNote', lang)}</strong> {t('performanceNoteDesc', lang)} <strong>{
-                                kd(farmerHistory.history.reduce((prev, current) => (prev.yield > current.yield) ? prev : current).year)
-                            }</strong> {t('withTotalProfit', lang)} <strong>₹{
-                                kd(farmerHistory.history.reduce((prev, current) => (prev.profit > current.profit) ? prev : current).profit.toLocaleString('en-IN'))
-                            }</strong>.</p>
                         </div>
                     </div>
                 )}

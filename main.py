@@ -5111,6 +5111,13 @@ async def farmer_lookup(name: str, phone: str = ""):
             (clean_name, clean_phone)
         )
         f_row = cursor.fetchone()
+        crop_history_rows = []
+        if f_row:
+            cursor.execute(
+                f"SELECT year, yield_quantity, yield_unit, profit, cultivated_area_acres, crop_name FROM farmer_crop_history WHERE farmer_id = {p} ORDER BY year ASC",
+                (f_row[0],)
+            )
+            crop_history_rows = cursor.fetchall()
         conn.close()
 
         if f_row:
@@ -5142,8 +5149,43 @@ async def farmer_lookup(name: str, phone: str = ""):
                 "data_source_label": "Verified Farmer Profile (MySQL Workbench)"
             }
 
+            if crop_history_rows:
+                for ch_year, ch_yield, ch_unit, ch_profit, ch_area, ch_crop in crop_history_rows:
+                    y_raw = float(ch_yield or 0)
+                    unit_str = (ch_unit or "kg").strip()
+                    # Normalize yield to Quintals if entered in kg for Rice/Arecanut, or keep as entered
+                    y_quintals = round(y_raw / 100.0, 2) if unit_str.lower() == "kg" else y_raw
+                    area_val = float(ch_area or total_ac)
+                    crop_lower = (ch_crop or prim or "Rice").lower()
+                    if "rice" in crop_lower or "paddy" in crop_lower:
+                        p_per_q = 2400.0
+                    elif "areca" in crop_lower:
+                        p_per_q = 48000.0
+                    elif "banana" in crop_lower:
+                        p_per_q = 2800.0
+                    else:
+                        p_per_q = 14500.0
+                    rev_val = round(y_quintals * p_per_q)
+                    if ch_profit is not None and float(ch_profit) > 0:
+                        prof = float(ch_profit)
+                        cost_val = max(rev_val - prof, 0)
+                    else:
+                        cost_val = round(rev_val * 0.42)
+                        prof = rev_val - cost_val
+                    ppa = round(prof / max(area_val, 0.1)) if prof > 0 else 0
+                    history.append({
+                        "year": int(ch_year),
+                        "yield": y_quintals,
+                        "unit": "Quintals",
+                        "profit": prof,
+                        "revenue": rev_val,
+                        "input_cost": cost_val,
+                        "market_price": p_per_q,
+                        "profit_per_acre": ppa
+                    })
+
             # Check if mangaluru_farmer_details.csv has historical crop records for this farmer
-            if os.path.exists(FARMER_DETAILS_FILE):
+            if not history and os.path.exists(FARMER_DETAILS_FILE):
                 try:
                     crop_records = []
                     with open(FARMER_DETAILS_FILE, mode='r', encoding='utf-8') as f:
