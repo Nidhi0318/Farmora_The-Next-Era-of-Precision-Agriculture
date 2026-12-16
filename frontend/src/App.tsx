@@ -153,7 +153,7 @@ function App() {
     const [taluk, setTaluk] = useState('Karwar');
     const [hobli, setHobli] = useState('Karwar Kasaba');
     const [landAcres, setLandAcres] = useState('');
-    const [landGuntas, setLandGuntas] = useState('');
+    const [landGuntas] = useState('');
     const [registrationCrop, setRegistrationCrop] = useState('');
 
     const [taluksList, setTaluksList] = useState<string[]>(getTaluksForDistrict('Uttara Kannada'));
@@ -653,7 +653,7 @@ function App() {
             }
             await fetchCropHistory(accessToken);
             if (registeredUser) {
-                await fetchFarmerHistory(registeredUser.name, registeredUser.phone);
+                await fetchFarmerHistory(registeredUser.name, registeredUser.phone_number || '');
             }
             setShowCropHistoryForm(false);
             setEditingCropHistoryId(null);
@@ -680,7 +680,7 @@ function App() {
             }
             await fetchCropHistory(accessToken);
             if (registeredUser) {
-                await fetchFarmerHistory(registeredUser.name, registeredUser.phone);
+                await fetchFarmerHistory(registeredUser.name, registeredUser.phone_number || '');
             }
         } catch (error) {
             console.error('Crop history delete failed', error);
