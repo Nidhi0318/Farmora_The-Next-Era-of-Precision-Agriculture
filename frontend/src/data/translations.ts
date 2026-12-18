@@ -34,12 +34,20 @@ export const cropTranslations: Record<string, { en: string; kn: string; emoji: s
 
 export const soilTranslations: Record<string, { en: string; kn: string }> = {
     'Laterite': { en: 'Laterite Soil', kn: 'ಲ್ಯಾಟರೈಟ್ (ಕೆಂಪು ಜೇಡಿ ಮಣ್ಣು)' },
+    'Laterite Soil': { en: 'Laterite Soil', kn: 'ಲ್ಯಾಟರೈಟ್ (ಕೆಂಪು ಜೇಡಿ ಮಣ್ಣು)' },
     'Red Sandy': { en: 'Red Sandy Soil', kn: 'ಕೆಂಪು ಉಸುಕು ಮಣ್ಣು' },
+    'Red Sandy Loam': { en: 'Red Sandy Loam', kn: 'ಕೆಂಪು ಮರಳು ಮಿಶ್ರಿತ ಲೋಮ್ ಮಣ್ಣು' },
     'Red Loam': { en: 'Red Loamy Soil', kn: 'ಕೆಂಪು ಲೋಮ್ ಮಣ್ಣು' },
     'Black Cotton': { en: 'Black Cotton Soil', kn: 'ಕಪ್ಪು ಹತ್ತಿ ಮಣ್ಣು' },
+    'Black Cotton Soil': { en: 'Black Cotton Soil', kn: 'ಕಪ್ಪು ಹತ್ತಿ ಮಣ್ಣು' },
+    'Black Clayey': { en: 'Black Clayey', kn: 'ಕಪ್ಪು ಜೇಡಿ ಮಣ್ಣು' },
+    'Black Clayey Soil': { en: 'Black Clayey Soil', kn: 'ಕಪ್ಪು ಜೇಡಿ ಮಣ್ಣು' },
+    'Clay Loam': { en: 'Clay Loam', kn: 'ಜೇಡಿ ಲೋಮ್ ಮಣ್ಣು' },
+    'Coastal Alluvium': { en: 'Coastal Alluvium', kn: 'ಕರಾವಳಿ ಮೆಕ್ಕಲು ಮಣ್ಣು' },
     'Dark Hilly': { en: 'Dark Hilly Soil', kn: 'ಮಲೆನಾಡು ಗಿರಿಕಂದರದ ಕಪ್ಪು ಮಣ್ಣು' },
     'Deep Black': { en: 'Deep Black Soil', kn: 'ಆಳವಾದ ಕಪ್ಪು ಮಣ್ಣು' },
-    'Alluvial': { en: 'Alluvial Soil', kn: 'ಎರಡುಪಟ್ಟು ಫಲವತ್ತಾದ ಹೂಳಿನ ಮಣ್ಣು' }
+    'Alluvial': { en: 'Alluvial Soil', kn: 'ಎರಡುಪಟ್ಟು ಫಲವತ್ತಾದ ಹೂಳಿನ ಮಣ್ಣು' },
+    'Alluvial Soil': { en: 'Alluvial Soil', kn: 'ಎರಡುಪಟ್ಟು ಫಲವತ್ತಾದ ಹೂಳಿನ ಮಣ್ಣು' }
 };
 
 export const weatherTranslations: Record<string, { en: string; kn: string }> = {
@@ -526,7 +534,7 @@ export const talukTranslations: Record<string, string> = {
     "Gadag": "ಗದಗ", "Naragund": "ನರಗುಂದ", "Haveri": "ಹಾವೇರಿ", "Ranebennur": "ರಾಣೆಬೆನ್ನೂರು",
     "Bagalkot": "ಬಾಗಲಕೋಟೆ", "Badami": "ಬಾದಾಮಿ", "Mudhol": "ಮುಧೋಳ", "Jamkhandi": "ಜಮಖಂಡಿ",
     "Ballari": "ಬಳ್ಳಾರಿ", "Hosapete": "ಹೊಸಪೇಟೆ", "Sandur": "ಸಂಡೂರು", "Siruguppa": "ಸಿರುಗುಪ್ಪ",
-    "Kalaburagi": "ಕಲಬುರಗಿ", "Gulbarga": "ಕಲಬುರಗಿ", "Bidar": "ಬೀದರ್", "Raichur": "ರಾಯಚೂರು",
+    "Kalaburagi": "ಕಲಬುರಗಿ", "Gulbarga": "ಕಲಬುರಗಿ", "Bidar": "ಬೀದರ್", "Chitgoppa": "ಚಿಟಗುಪ್ಪ", "Chitgoppa Rural": "ಚಿಟಗುಪ್ಪ ಗ್ರಾಮೀಣ", "Raichur": "ರಾಯಚೂರು",
     "Koppal": "ಕೊಪ್ಪಳ", "Gangawati": "ಗಂಗಾವತಿ", "Yadgir": "ಯಾದಗಿರಿ", "Vijayapura": "ವಿಜಯಪುರ",
     
     // General terms
